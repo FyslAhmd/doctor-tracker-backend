@@ -65,7 +65,6 @@ const doctorSchema = new Schema<IDoctor, DoctorModel>(
   }
 );
 
-// Query-aligned indexes (§6.2 & §9)
 doctorSchema.index({ createdAt: -1 });
 doctorSchema.index({ specialization: 1, createdAt: -1 });
 doctorSchema.index({ hospital: 1, createdAt: -1 });

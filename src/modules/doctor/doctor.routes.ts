@@ -34,7 +34,7 @@ router.patch(
 );
 router.delete('/:id', validate({ params: doctorIdParamSchema }), doctorController.deleteDoctor);
 
-// Nested doctor-patient endpoints (§8.2)
+// Nested doctor-patient routes
 router.get(
   '/:id/patients',
   validate({ params: doctorIdParamSchema, query: listDoctorPatientsQuerySchema }),
