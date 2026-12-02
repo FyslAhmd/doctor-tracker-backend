@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as doctorController from '../controllers/doctor.controller';
+import * as patientController from '../controllers/patient.controller';
 import { authenticate } from '../middleware/authenticate';
 import { authorize } from '../middleware/authorize';
 import { validate } from '../middleware/validate';
@@ -9,6 +10,11 @@ import {
   listDoctorsQuerySchema,
   updateDoctorSchema,
 } from '../validators/doctor.validator';
+import {
+  createPatientBodySchema,
+  doctorPatientParamsSchema,
+  listDoctorPatientsQuerySchema,
+} from '../validators/patient.validator';
 
 const router = Router();
 
@@ -27,5 +33,22 @@ router.patch(
   doctorController.updateDoctor
 );
 router.delete('/:id', validate({ params: doctorIdParamSchema }), doctorController.deleteDoctor);
+
+// Nested doctor-patient endpoints (§8.2)
+router.get(
+  '/:id/patients',
+  validate({ params: doctorIdParamSchema, query: listDoctorPatientsQuerySchema }),
+  patientController.listDoctorPatients
+);
+router.post(
+  '/:id/patients',
+  validate({ params: doctorIdParamSchema, body: createPatientBodySchema }),
+  patientController.createDoctorPatient
+);
+router.delete(
+  '/:id/patients/:patientId',
+  validate({ params: doctorPatientParamsSchema }),
+  patientController.deleteDoctorPatient
+);
 
 export default router;

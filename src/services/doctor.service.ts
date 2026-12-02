@@ -1,5 +1,6 @@
 import type { QueryFilter, SortOrder } from 'mongoose';
 import { Doctor, type IDoctor } from '../models/doctor.model';
+import { Patient } from '../models/patient.model';
 import { ApiError } from '../utils/ApiError';
 import { escapeRegex } from '../utils/escapeRegex';
 import { buildPaginationMeta, type PaginationMeta } from '../utils/pagination';
@@ -134,7 +135,7 @@ export async function getDoctorFilterOptions(): Promise<DoctorFilterOptions> {
 
 export async function updateDoctor(id: string, input: UpdateDoctorInput): Promise<DoctorDTO> {
   const doctor = await Doctor.findByIdAndUpdate(id, input, {
-    new: true,
+    returnDocument: 'after',
     runValidators: true,
   })
     .select(DOCTOR_PROJECTION)
@@ -147,12 +148,17 @@ export async function updateDoctor(id: string, input: UpdateDoctorInput): Promis
   return toDoctorDTO(doctor);
 }
 
-export async function deleteDoctor(id: string): Promise<{ id: string }> {
+export async function deleteDoctor(id: string): Promise<{ id: string; deletedPatients: number }> {
   const deleted = await Doctor.findByIdAndDelete(id).select('_id').lean();
 
   if (!deleted) {
     throw ApiError.notFound('Doctor not found');
   }
 
-  return { id: deleted._id.toString() };
+  const cascadeResult = await Patient.deleteMany({ doctor: deleted._id });
+
+  return {
+    id: deleted._id.toString(),
+    deletedPatients: cascadeResult.deletedCount,
+  };
 }
