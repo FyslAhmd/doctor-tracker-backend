@@ -57,7 +57,7 @@ function generatePhoneNumber(): string {
   const prefix = faker.helpers.arrayElement(['017', '018', '019', '016', '015']);
   const middle = faker.string.numeric(4);
   const last = faker.string.numeric(4);
-  return `+880 ${prefix}${middle}-${last}`;
+  return `+88 ${prefix}${middle}-${last}`;
 }
 
 export async function seedAdmin(): Promise<void> {
