@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { getDbStatus } from '../config/db';
 import { sendSuccess } from '../utils/apiResponse';
 import authRoutes from './auth.routes';
+import doctorRoutes from './doctor.routes';
 
 const router = Router();
 
@@ -15,5 +16,6 @@ router.get('/health', (_req, res) => {
 });
 
 router.use('/auth', authRoutes);
+router.use('/doctors', doctorRoutes);
 
 export default router;
