@@ -1,5 +1,6 @@
 import type { QueryFilter, SortOrder } from 'mongoose';
 import { ApiError } from '../../utils/ApiError';
+import { DASHBOARD_CACHE_PREFIX, dashboardCache } from '../../utils/cache';
 import { buildDateRangeFilter } from '../../utils/common.validator';
 import { escapeRegex } from '../../utils/escapeRegex';
 import { buildPaginationMeta, type PaginationMeta } from '../../utils/pagination';
@@ -58,6 +59,7 @@ function toDoctorDTO(doc: {
 
 export async function createDoctor(input: CreateDoctorInput): Promise<DoctorDTO> {
   const doctor = await Doctor.create(input);
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
   return toDoctorDTO(doctor);
 }
 
@@ -141,6 +143,7 @@ export async function updateDoctor(id: string, input: UpdateDoctorInput): Promis
     throw ApiError.notFound('Doctor not found');
   }
 
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
   return toDoctorDTO(doctor);
 }
 
@@ -152,6 +155,7 @@ export async function deleteDoctor(id: string): Promise<{ id: string; deletedPat
   }
 
   const cascadeResult = await Patient.deleteMany({ doctor: deleted._id });
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
 
   return {
     id: deleted._id.toString(),

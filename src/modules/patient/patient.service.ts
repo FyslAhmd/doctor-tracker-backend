@@ -1,5 +1,6 @@
 import type { QueryFilter, SortOrder, Types } from 'mongoose';
 import { ApiError } from '../../utils/ApiError';
+import { DASHBOARD_CACHE_PREFIX, dashboardCache } from '../../utils/cache';
 import { buildDateRangeFilter } from '../../utils/common.validator';
 import { escapeRegex } from '../../utils/escapeRegex';
 import { buildPaginationMeta, type PaginationMeta } from '../../utils/pagination';
@@ -188,6 +189,7 @@ export async function createPatientForDoctor(
   });
 
   await incrementDoctorPatientCount(doctorId);
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
 
   const populated = await Patient.findById(created._id)
     .select(PATIENT_PROJECTION)
@@ -262,6 +264,7 @@ export async function updatePatient(id: string, input: UpdatePatientInput): Prom
     ]);
   }
 
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
   return toPatientDTO(updated);
 }
 
@@ -273,6 +276,7 @@ export async function deletePatient(id: string): Promise<{ id: string }> {
   }
 
   await decrementDoctorPatientCount(deleted.doctor);
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
 
   return { id: deleted._id.toString() };
 }
@@ -298,6 +302,7 @@ export async function deleteDoctorPatient(
   }
 
   await decrementDoctorPatientCount(doctorId);
+  dashboardCache.invalidatePrefix(DASHBOARD_CACHE_PREFIX);
 
   return { id: deleted._id.toString() };
 }
