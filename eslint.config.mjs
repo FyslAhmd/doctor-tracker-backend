@@ -27,7 +27,7 @@ export default tseslint.config(
         'error',
         { checksVoidReturn: { arguments: false } },
       ],
-      'no-console': ['warn', { allow: ['info', 'warn', 'error'] }],
+      'no-console': ['warn', { allow: ['info', 'warn', 'error', 'table'] }],
     },
   },
   {

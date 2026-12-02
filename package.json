@@ -12,7 +12,9 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"src/**/*.{ts,json}\" \"*.{json,mjs,md}\"",
     "format:check": "prettier --check \"src/**/*.{ts,json}\" \"*.{json,mjs,md}\"",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "seed:reset": "tsx src/scripts/seed.ts --reset",
+    "verify:indexes": "tsx src/scripts/verifyIndexes.ts"
   },
   "keywords": [
     "doctor-tracker",
