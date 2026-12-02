@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DEFAULT_LIMIT, DEFAULT_PAGE, MAX_LIMIT } from '../utils/pagination';
+import { DEFAULT_LIMIT, DEFAULT_PAGE, MAX_LIMIT } from './pagination';
 
 const OBJECT_ID_REGEX = /^[0-9a-fA-F]{24}$/;
 

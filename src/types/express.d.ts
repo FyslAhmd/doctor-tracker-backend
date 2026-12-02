@@ -1,4 +1,4 @@
-import type { UserRole } from '../models/user.model';
+import type { UserRole } from '../modules/auth/user.model';
 
 export interface AuthenticatedUser {
   id: string;

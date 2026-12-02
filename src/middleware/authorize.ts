@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import type { UserRole } from '../models/user.model';
+import type { UserRole } from '../modules/auth/user.model';
 import { ApiError } from '../utils/ApiError';
 
 export function authorize(...allowedRoles: UserRole[]): RequestHandler {

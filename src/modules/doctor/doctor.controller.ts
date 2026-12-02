@@ -1,12 +1,12 @@
-import * as doctorService from '../services/doctor.service';
-import { sendPaginated, sendSuccess } from '../utils/apiResponse';
-import { asyncHandler } from '../utils/asyncHandler';
+import { sendPaginated, sendSuccess } from '../../utils/apiResponse';
+import { asyncHandler } from '../../utils/asyncHandler';
+import * as doctorService from './doctor.service';
 import type {
   CreateDoctorInput,
   DoctorIdParam,
   ListDoctorsQuery,
   UpdateDoctorInput,
-} from '../validators/doctor.validator';
+} from './doctor.validator';
 
 export const createDoctor = asyncHandler(async (req, res) => {
   const input = req.body as CreateDoctorInput;

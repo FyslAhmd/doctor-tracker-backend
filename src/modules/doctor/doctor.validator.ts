@@ -5,7 +5,7 @@ import {
   optionalTrimmedString,
   paginationQueryFields,
   PHONE_REGEX,
-} from './common.validator';
+} from '../../utils/common.validator';
 
 export const createDoctorSchema = z.object({
   name: z

@@ -1,10 +1,10 @@
 import type { RequestHandler } from 'express';
-import * as authService from '../services/auth.service';
-import { ApiError } from '../utils/ApiError';
-import { sendSuccess } from '../utils/apiResponse';
-import { asyncHandler } from '../utils/asyncHandler';
-import { AUTH_COOKIE_NAME, getAuthCookieOptions, getClearCookieOptions } from '../utils/jwt';
-import type { LoginInput } from '../validators/auth.validator';
+import { ApiError } from '../../utils/ApiError';
+import { sendSuccess } from '../../utils/apiResponse';
+import { asyncHandler } from '../../utils/asyncHandler';
+import { AUTH_COOKIE_NAME, getAuthCookieOptions, getClearCookieOptions } from '../../utils/jwt';
+import * as authService from './auth.service';
+import type { LoginInput } from './auth.validator';
 
 export const login = asyncHandler(async (req, res) => {
   const input = req.body as LoginInput;

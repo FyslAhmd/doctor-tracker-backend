@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import * as patientController from '../controllers/patient.controller';
-import { authenticate } from '../middleware/authenticate';
-import { authorize } from '../middleware/authorize';
-import { validate } from '../middleware/validate';
+import { authenticate } from '../../middleware/authenticate';
+import { authorize } from '../../middleware/authorize';
+import { validate } from '../../middleware/validate';
+import * as patientController from './patient.controller';
 import {
   listPatientsQuerySchema,
   patientIdParamSchema,
   updatePatientSchema,
-} from '../validators/patient.validator';
+} from './patient.validator';
 
 const router = Router();
 

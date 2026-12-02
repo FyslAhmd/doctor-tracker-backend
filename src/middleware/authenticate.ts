@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import { User } from '../models/user.model';
+import { User } from '../modules/auth/user.model';
 import { ApiError } from '../utils/ApiError';
 import { asyncHandler } from '../utils/asyncHandler';
 import { AUTH_COOKIE_NAME, verifyAuthToken } from '../utils/jwt';

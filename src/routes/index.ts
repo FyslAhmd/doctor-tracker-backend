@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { getDbStatus } from '../config/db';
 import { sendSuccess } from '../utils/apiResponse';
-import authRoutes from './auth.routes';
-import doctorRoutes from './doctor.routes';
-import patientRoutes from './patient.routes';
+import authRoutes from '../modules/auth/auth.routes';
+import doctorRoutes from '../modules/doctor/doctor.routes';
+import patientRoutes from '../modules/patient/patient.routes';
 
 const router = Router();
 

@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { PATIENT_CONDITIONS, PATIENT_GENDERS } from '../models/patient.model';
 import {
   objectIdSchema,
   optionalDateString,
   optionalTrimmedString,
   paginationQueryFields,
   PHONE_REGEX,
-} from './common.validator';
+} from '../../utils/common.validator';
+import { PATIENT_CONDITIONS, PATIENT_GENDERS } from './patient.model';
 
 const optionalEmailCreate = z
   .string()

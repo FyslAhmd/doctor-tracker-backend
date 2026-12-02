@@ -1,20 +1,20 @@
 import { Router } from 'express';
-import * as doctorController from '../controllers/doctor.controller';
-import * as patientController from '../controllers/patient.controller';
-import { authenticate } from '../middleware/authenticate';
-import { authorize } from '../middleware/authorize';
-import { validate } from '../middleware/validate';
+import { authenticate } from '../../middleware/authenticate';
+import { authorize } from '../../middleware/authorize';
+import { validate } from '../../middleware/validate';
+import * as patientController from '../patient/patient.controller';
+import {
+  createPatientBodySchema,
+  doctorPatientParamsSchema,
+  listDoctorPatientsQuerySchema,
+} from '../patient/patient.validator';
+import * as doctorController from './doctor.controller';
 import {
   createDoctorSchema,
   doctorIdParamSchema,
   listDoctorsQuerySchema,
   updateDoctorSchema,
-} from '../validators/doctor.validator';
-import {
-  createPatientBodySchema,
-  doctorPatientParamsSchema,
-  listDoctorPatientsQuerySchema,
-} from '../validators/patient.validator';
+} from './doctor.validator';
 
 const router = Router();
 

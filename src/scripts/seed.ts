@@ -1,6 +1,6 @@
 import { connectDB, disconnectDB } from '../config/db';
 import { env } from '../config/env';
-import { User } from '../models/user.model';
+import { User } from '../modules/auth/user.model';
 
 export async function seedAdmin(): Promise<void> {
   const email = env.SEED_ADMIN_EMAIL.toLowerCase();

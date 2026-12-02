@@ -1,7 +1,7 @@
 import type { CookieOptions } from 'express';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { env } from '../config/env';
-import type { UserRole } from '../models/user.model';
+import type { UserRole } from '../modules/auth/user.model';
 import { ApiError } from './ApiError';
 
 export const AUTH_COOKIE_NAME = 'dt_token';

@@ -1,21 +1,16 @@
 import type { QueryFilter, SortOrder, Types } from 'mongoose';
-import { Doctor } from '../models/doctor.model';
-import {
-  Patient,
-  type IPatient,
-  type PatientCondition,
-  type PatientGender,
-} from '../models/patient.model';
-import { ApiError } from '../utils/ApiError';
-import { escapeRegex } from '../utils/escapeRegex';
-import { buildPaginationMeta, type PaginationMeta } from '../utils/pagination';
-import { buildDateRangeFilter } from '../validators/common.validator';
+import { ApiError } from '../../utils/ApiError';
+import { buildDateRangeFilter } from '../../utils/common.validator';
+import { escapeRegex } from '../../utils/escapeRegex';
+import { buildPaginationMeta, type PaginationMeta } from '../../utils/pagination';
+import { Doctor } from '../doctor/doctor.model';
+import { Patient, type IPatient, type PatientCondition, type PatientGender } from './patient.model';
 import type {
   CreatePatientInput,
   ListDoctorPatientsQuery,
   ListPatientsQuery,
   UpdatePatientInput,
-} from '../validators/patient.validator';
+} from './patient.validator';
 
 const PATIENT_PROJECTION =
   '_id name age gender phone email condition notes doctor createdAt updatedAt';

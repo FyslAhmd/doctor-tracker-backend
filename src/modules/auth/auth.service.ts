@@ -1,7 +1,7 @@
-import { User, type UserRole } from '../models/user.model';
-import { ApiError } from '../utils/ApiError';
-import { signAuthToken } from '../utils/jwt';
-import type { LoginInput } from '../validators/auth.validator';
+import { ApiError } from '../../utils/ApiError';
+import { signAuthToken } from '../../utils/jwt';
+import type { LoginInput } from './auth.validator';
+import { User, type UserRole } from './user.model';
 
 export interface PublicUser {
   id: string;

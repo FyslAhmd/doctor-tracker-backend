@@ -1,7 +1,7 @@
-import * as patientService from '../services/patient.service';
-import { sendPaginated, sendSuccess } from '../utils/apiResponse';
-import { asyncHandler } from '../utils/asyncHandler';
-import type { DoctorIdParam } from '../validators/doctor.validator';
+import { sendPaginated, sendSuccess } from '../../utils/apiResponse';
+import { asyncHandler } from '../../utils/asyncHandler';
+import type { DoctorIdParam } from '../doctor/doctor.validator';
+import * as patientService from './patient.service';
 import type {
   CreatePatientInput,
   DoctorPatientParams,
@@ -9,7 +9,7 @@ import type {
   ListPatientsQuery,
   PatientIdParam,
   UpdatePatientInput,
-} from '../validators/patient.validator';
+} from './patient.validator';
 
 export const listPatients = asyncHandler(async (req, res) => {
   const query = req.query as unknown as ListPatientsQuery;

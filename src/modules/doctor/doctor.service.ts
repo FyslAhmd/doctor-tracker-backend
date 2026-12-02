@@ -1,15 +1,11 @@
 import type { QueryFilter, SortOrder } from 'mongoose';
-import { Doctor, type IDoctor } from '../models/doctor.model';
-import { Patient } from '../models/patient.model';
-import { ApiError } from '../utils/ApiError';
-import { escapeRegex } from '../utils/escapeRegex';
-import { buildPaginationMeta, type PaginationMeta } from '../utils/pagination';
-import { buildDateRangeFilter } from '../validators/common.validator';
-import type {
-  CreateDoctorInput,
-  ListDoctorsQuery,
-  UpdateDoctorInput,
-} from '../validators/doctor.validator';
+import { ApiError } from '../../utils/ApiError';
+import { buildDateRangeFilter } from '../../utils/common.validator';
+import { escapeRegex } from '../../utils/escapeRegex';
+import { buildPaginationMeta, type PaginationMeta } from '../../utils/pagination';
+import { Patient } from '../patient/patient.model';
+import { Doctor, type IDoctor } from './doctor.model';
+import type { CreateDoctorInput, ListDoctorsQuery, UpdateDoctorInput } from './doctor.validator';
 
 const DOCTOR_PROJECTION =
   '_id name specialization hospital phone email patientCount createdAt updatedAt';
