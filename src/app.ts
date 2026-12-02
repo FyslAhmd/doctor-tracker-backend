@@ -6,11 +6,13 @@ import mongoSanitize from 'express-mongo-sanitize';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { corsOptions } from './config/cors';
+import { connectDB } from './config/db';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { notFound } from './middleware/notFound';
 import { apiRateLimiter } from './middleware/rateLimiter';
 import v1Routes from './routes';
+import { asyncHandler } from './utils/asyncHandler';
 
 const app = express();
 
@@ -30,6 +32,13 @@ if (env.NODE_ENV !== 'test') {
 }
 
 app.use('/api', apiRateLimiter);
+app.use(
+  '/api/v1',
+  asyncHandler(async (_req, _res, next) => {
+    await connectDB();
+    next();
+  })
+);
 app.use('/api/v1', v1Routes);
 
 app.use(notFound);

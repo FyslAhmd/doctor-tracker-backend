@@ -1,17 +1,14 @@
 import mongoose from 'mongoose';
 import { env } from './env';
 
-let isConnected = false;
+let connectionPromise: Promise<typeof mongoose> | null = null;
+let listenersBound = false;
 
-export async function connectDB(): Promise<typeof mongoose> {
-  if (isConnected && mongoose.connection.readyState === mongoose.ConnectionStates.connected) {
-    return mongoose;
-  }
-
-  mongoose.set('strictQuery', true);
+function bindConnectionListeners(): void {
+  if (listenersBound) return;
+  listenersBound = true;
 
   mongoose.connection.on('connected', () => {
-    isConnected = true;
     console.info('[db] MongoDB connected');
   });
 
@@ -20,21 +17,41 @@ export async function connectDB(): Promise<typeof mongoose> {
   });
 
   mongoose.connection.on('disconnected', () => {
-    isConnected = false;
+    connectionPromise = null;
     console.warn('[db] MongoDB disconnected');
-  });
-
-  return mongoose.connect(env.MONGODB_URI, {
-    maxPoolSize: 10,
-    serverSelectionTimeoutMS: 10_000,
-    socketTimeoutMS: 45_000,
   });
 }
 
+export async function connectDB(): Promise<typeof mongoose> {
+  if (mongoose.connection.readyState === mongoose.ConnectionStates.connected) {
+    return mongoose;
+  }
+
+  if (connectionPromise) {
+    return connectionPromise;
+  }
+
+  mongoose.set('strictQuery', true);
+  bindConnectionListeners();
+
+  connectionPromise = mongoose
+    .connect(env.MONGODB_URI, {
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 10_000,
+      socketTimeoutMS: 45_000,
+    })
+    .catch((error: unknown) => {
+      connectionPromise = null;
+      throw error;
+    });
+
+  return connectionPromise;
+}
+
 export async function disconnectDB(): Promise<void> {
+  connectionPromise = null;
   if (mongoose.connection.readyState !== mongoose.ConnectionStates.disconnected) {
     await mongoose.disconnect();
-    isConnected = false;
   }
 }
 

@@ -3,7 +3,7 @@ import { env } from './env';
 import { ApiError } from '../utils/ApiError';
 
 const allowedOrigins = env.CLIENT_URL.split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 export const corsOptions: CorsOptions = {
