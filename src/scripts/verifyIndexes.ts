@@ -67,7 +67,7 @@ async function runVerification(): Promise<void> {
 
     const sampleDoctor = await Doctor.findOne().select('_id name specialization hospital').lean();
     if (!sampleDoctor) {
-      console.error('❌ No doctors found in database. Run `npm run seed` first.');
+      console.error('[indexes] No doctors found in database. Run `npm run seed` first.');
       process.exitCode = 1;
       return;
     }
@@ -155,13 +155,13 @@ async function runVerification(): Promise<void> {
 
     const collScans = results.filter((r) => r.stage === 'COLLSCAN');
     if (collScans.length > 0) {
-      console.error(`❌ Detected ${collScans.length} COLLSCAN query plan(s).`);
+      console.error(`[indexes] Detected ${collScans.length} COLLSCAN query plan(s).`);
       process.exitCode = 1;
     } else {
-      console.info(`✅ All ${results.length} query plans use indexes (0 COLLSCANs).`);
+      console.info(`[indexes] All ${results.length} query plans use indexes (0 COLLSCANs).`);
     }
   } catch (error) {
-    console.error('❌ Index verification failed:', error);
+    console.error('[indexes] Verification failed:', error);
     process.exitCode = 1;
   } finally {
     await disconnectDB();

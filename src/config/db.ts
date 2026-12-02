@@ -12,16 +12,16 @@ export async function connectDB(): Promise<typeof mongoose> {
 
   mongoose.connection.on('connected', () => {
     isConnected = true;
-    console.info('✅ MongoDB connected');
+    console.info('[db] MongoDB connected');
   });
 
   mongoose.connection.on('error', (err: Error) => {
-    console.error('❌ MongoDB connection error:', err.message);
+    console.error('[db] MongoDB connection error:', err.message);
   });
 
   mongoose.connection.on('disconnected', () => {
     isConnected = false;
-    console.warn('⚠️ MongoDB disconnected');
+    console.warn('[db] MongoDB disconnected');
   });
 
   return mongoose.connect(env.MONGODB_URI, {

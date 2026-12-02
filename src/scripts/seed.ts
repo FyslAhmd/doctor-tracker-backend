@@ -32,6 +32,132 @@ const HOSPITALS = [
   'Green Life Hospital',
 ] as const;
 
+const DOCTOR_NAMES: readonly { firstName: string; lastName: string }[] = [
+  { firstName: 'Mahbubur', lastName: 'Rahman' },
+  { firstName: 'Farzana', lastName: 'Chowdhury' },
+  { firstName: 'Kamrul', lastName: 'Islam' },
+  { firstName: 'Nusrat', lastName: 'Jahan' },
+  { firstName: 'Tariqul', lastName: 'Alam' },
+  { firstName: 'Shirin', lastName: 'Akter' },
+  { firstName: 'Rezaul', lastName: 'Karim' },
+  { firstName: 'Taslima', lastName: 'Begum' },
+  { firstName: 'Rafiqul', lastName: 'Haque' },
+  { firstName: 'Sabina', lastName: 'Yasmin' },
+  { firstName: 'Nazmul', lastName: 'Huda' },
+  { firstName: 'Samira', lastName: 'Siddiqui' },
+  { firstName: 'Shafiqul', lastName: 'Islam' },
+  { firstName: 'Lubna', lastName: 'Rahman' },
+  { firstName: 'Anwar', lastName: 'Hossain' },
+  { firstName: 'Meherun', lastName: 'Nesa' },
+  { firstName: 'Ashraful', lastName: 'Kabir' },
+  { firstName: 'Rubina', lastName: 'Parveen' },
+  { firstName: 'Mosharraf', lastName: 'Hossain' },
+  { firstName: 'Tahmina', lastName: 'Sultana' },
+  { firstName: 'Zahidul', lastName: 'Hasan' },
+  { firstName: 'Roksana', lastName: 'Khatun' },
+  { firstName: 'Mizanur', lastName: 'Rahman' },
+  { firstName: 'Humayra', lastName: 'Kabir' },
+  { firstName: 'Shamsul', lastName: 'Arefin' },
+  { firstName: 'Nasrin', lastName: 'Jahan' },
+  { firstName: 'Habibur', lastName: 'Rahman' },
+  { firstName: 'Israt', lastName: 'Jahan' },
+  { firstName: 'Golam', lastName: 'Kibria' },
+  { firstName: 'Afrin', lastName: 'Chowdhury' },
+];
+
+const MALE_FIRST_NAMES = [
+  'Tanvir',
+  'Ariful',
+  'Rakibul',
+  'Mehedi',
+  'Sajid',
+  'Imran',
+  'Nayeem',
+  'Farhan',
+  'Sohel',
+  'Asif',
+  'Shahriar',
+  'Mahmudul',
+  'Jubayer',
+  'Rashedul',
+  'Touhidul',
+  'Saiful',
+  'Shuvo',
+  'Maruf',
+  'Khaled',
+  'Masud',
+  'Faisal',
+  'Ashikur',
+  'Badrul',
+  'Delwar',
+  'Enamul',
+  'Fazlul',
+  'Iftekhar',
+  'Jahidul',
+  'Kawsar',
+  'Monirul',
+] as const;
+
+const FEMALE_FIRST_NAMES = [
+  'Sadia',
+  'Tasnim',
+  'Maliha',
+  'Lamia',
+  'Nafisa',
+  'Jannatul',
+  'Sumaiya',
+  'Fariha',
+  'Tanjina',
+  'Nishat',
+  'Sharmin',
+  'Mousumi',
+  'Rumana',
+  'Sultana',
+  'Mim',
+  'Tania',
+  'Nadia',
+  'Fabiha',
+  'Anika',
+  'Zarin',
+  'Dilruba',
+  'Hasina',
+  'Khaleda',
+  'Mahmuda',
+  'Nargis',
+  'Parvin',
+  'Rehana',
+  'Salma',
+  'Shahnaz',
+  'Yasmin',
+] as const;
+
+const LAST_NAMES = [
+  'Rahman',
+  'Chowdhury',
+  'Islam',
+  'Hossain',
+  'Ahmed',
+  'Karim',
+  'Alam',
+  'Hasan',
+  'Uddin',
+  'Siddiqui',
+  'Khan',
+  'Haque',
+  'Sarkar',
+  'Talukder',
+  'Bhuiyan',
+  'Majumder',
+  'Biswas',
+  'Kabir',
+  'Zaman',
+  'Miah',
+  'Akter',
+  'Sultana',
+  'Begum',
+  'Khatun',
+] as const;
+
 const CLINICAL_NOTES = [
   'Scheduled for routine 30-day follow-up and blood panel review.',
   'Responding well to current medication; maintain daily dosage.',
@@ -41,7 +167,6 @@ const CLINICAL_NOTES = [
   'Referred for imaging and specialist evaluation.',
 ] as const;
 
-const DOCTOR_COUNT = 30;
 const PATIENT_COUNT = 300;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -54,10 +179,22 @@ function randomDateBetweenDaysAgo(minDaysAgo: number, maxDaysAgo: number): Date 
 }
 
 function generatePhoneNumber(): string {
-  const prefix = faker.helpers.arrayElement(['017', '018', '019', '016', '015']);
-  const middle = faker.string.numeric(4);
-  const last = faker.string.numeric(4);
-  return `+88 ${prefix}${middle}-${last}`;
+  const operator = faker.helpers.arrayElement(['17', '18', '19', '16', '15', '13']);
+  const firstPart = faker.string.numeric(2);
+  const lastPart = faker.string.numeric(6);
+  return `+880 ${operator}${firstPart}-${lastPart}`;
+}
+
+function pickPatientName(gender: PatientGender): { firstName: string; lastName: string } {
+  const firstName =
+    gender === 'male'
+      ? faker.helpers.arrayElement(MALE_FIRST_NAMES)
+      : gender === 'female'
+        ? faker.helpers.arrayElement(FEMALE_FIRST_NAMES)
+        : faker.helpers.arrayElement([...MALE_FIRST_NAMES, ...FEMALE_FIRST_NAMES]);
+
+  const lastName = faker.helpers.arrayElement(LAST_NAMES);
+  return { firstName, lastName };
 }
 
 export async function seedAdmin(): Promise<void> {
@@ -65,7 +202,7 @@ export async function seedAdmin(): Promise<void> {
   const existing = await User.findOne({ email }).select('_id email role').lean();
 
   if (existing) {
-    console.info(`ℹ️ Admin user already exists (${existing.email}) — skipping creation.`);
+    console.info(`[seed] Admin user already exists (${existing.email}), skipping.`);
     return;
   }
 
@@ -76,12 +213,12 @@ export async function seedAdmin(): Promise<void> {
     role: 'admin',
   });
 
-  console.info(`✅ Admin user created (${email})`);
+  console.info(`[seed] Admin user created (${email})`);
 }
 
 async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
   if (reset) {
-    console.info('🧹 --reset flag detected: clearing existing doctors and patients...');
+    console.info('[seed] --reset flag detected: clearing existing doctors and patients...');
     await Promise.all([Patient.deleteMany({}), Doctor.deleteMany({})]);
   }
 
@@ -92,22 +229,17 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
 
   if (!reset && (existingDoctors > 0 || existingPatients > 0)) {
     console.info(
-      `ℹ️ Existing clinical data found (${existingDoctors} doctors, ${existingPatients} patients) — skipping bulk seed. Pass --reset to re-seed.`
+      `[seed] Existing clinical data found (${existingDoctors} doctors, ${existingPatients} patients). Pass --reset to re-seed.`
     );
     return;
   }
 
-  // Deterministic faker seed for clean, repeatable demo datasets
   faker.seed(202604);
 
-  // 1. Build 30 doctors spread across the last 12 months (with natural activity in recent 60 days)
-  const doctorDocs = Array.from({ length: DOCTOR_COUNT }, (_, idx) => {
-    const firstName = faker.person.firstName();
-    const lastName = faker.person.lastName();
+  const doctorDocs = DOCTOR_NAMES.map(({ firstName, lastName }, idx) => {
     const specialization = SPECIALIZATIONS[idx % SPECIALIZATIONS.length] ?? 'Cardiology';
     const hospital = HOSPITALS[idx % HOSPITALS.length] ?? 'Square Hospital';
 
-    // Spread doctors: 6 in last 30 days, 5 in 31–60 days, 19 across 61–350 days
     let createdAt: Date;
     if (idx < 6) {
       createdAt = randomDateBetweenDaysAgo(1, 28);
@@ -134,15 +266,10 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
     };
   });
 
-  // Weight doctor selection so top doctors visibly stand out in analytics charts
-  const doctorWeights = doctorDocs.map((_, idx) => {
-    if (idx < 5) return 5;
-    if (idx < 12) return 3;
-    if (idx < 22) return 2;
-    return 1;
-  });
+  // Weight top doctors higher so caseload distribution looks realistic
   const weightedPool: number[] = [];
-  doctorWeights.forEach((weight, idx) => {
+  doctorDocs.forEach((_, idx) => {
+    const weight = idx < 5 ? 5 : idx < 12 ? 3 : idx < 22 ? 2 : 1;
     for (let i = 0; i < weight; i += 1) {
       weightedPool.push(idx);
     }
@@ -150,7 +277,6 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
 
   const patientCountMap = new Map<string, number>();
 
-  // 2. Build 300 patients across all conditions & genders over the last 12 months
   const patientDocs = Array.from({ length: PATIENT_COUNT }, (_, idx) => {
     const doctorIndex = faker.helpers.arrayElement(weightedPool);
     const assignedDoctor = doctorDocs[doctorIndex];
@@ -161,7 +287,6 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
     const doctorIdStr = assignedDoctor._id.toString();
     patientCountMap.set(doctorIdStr, (patientCountMap.get(doctorIdStr) ?? 0) + 1);
 
-    // Ensure rich trend activity across 7d, 30d, 31-60d, and full 12m windows
     let createdAt: Date;
     if (idx < 28) {
       createdAt = randomDateBetweenDaysAgo(0, 6);
@@ -173,11 +298,9 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
       createdAt = randomDateBetweenDaysAgo(60, 355);
     }
 
-    const firstName = faker.person.firstName();
-    const lastName = faker.person.lastName();
     const gender: PatientGender = faker.helpers.arrayElement(PATIENT_GENDERS);
+    const { firstName, lastName } = pickPatientName(gender);
 
-    // Weighted condition distribution (all 8 represented)
     const condition: PatientCondition =
       idx < PATIENT_CONDITIONS.length
         ? (PATIENT_CONDITIONS[idx] ?? 'other')
@@ -217,7 +340,6 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
     };
   });
 
-  // Apply exact denormalized patientCount on every doctor before insertMany
   for (const doc of doctorDocs) {
     doc.patientCount = patientCountMap.get(doc._id.toString()) ?? 0;
   }
@@ -225,9 +347,7 @@ async function seedDoctorsAndPatients(reset: boolean): Promise<void> {
   await Doctor.insertMany(doctorDocs, { ordered: false });
   await Patient.insertMany(patientDocs, { ordered: false });
 
-  console.info(
-    `✅ Seeded ${doctorDocs.length} doctors and ${patientDocs.length} patients with exact patientCount values.`
-  );
+  console.info(`[seed] Seeded ${doctorDocs.length} doctors and ${patientDocs.length} patients.`);
 }
 
 async function runSeed(): Promise<void> {
@@ -239,7 +359,7 @@ async function runSeed(): Promise<void> {
     await seedAdmin();
     await seedDoctorsAndPatients(reset);
   } catch (error) {
-    console.error('❌ Seed failed:', error);
+    console.error('[seed] Failed:', error);
     process.exitCode = 1;
   } finally {
     await disconnectDB();

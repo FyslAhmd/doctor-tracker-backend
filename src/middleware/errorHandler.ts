@@ -74,7 +74,7 @@ export const errorHandler: ErrorRequestHandler = (err: unknown, _req, res, _next
   }
 
   if (statusCode >= 500) {
-    console.error('❌ Unhandled server error:', err);
+    console.error('[error] Unhandled server error:', err);
   }
 
   const body: ErrorResponseBody = {

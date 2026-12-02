@@ -11,17 +11,17 @@ async function startServer(): Promise<void> {
 
     server = app.listen(env.PORT, () => {
       console.info(
-        `🚀 Doctor Tracker API running on http://localhost:${env.PORT} (${env.NODE_ENV})`
+        `[server] Doctor Tracker API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`
       );
     });
   } catch (error) {
-    console.error('❌ Failed to start server:', error);
+    console.error('[server] Failed to start:', error);
     process.exit(1);
   }
 }
 
 async function shutdown(signal: string): Promise<void> {
-  console.info(`\n${signal} received. Shutting down gracefully...`);
+  console.info(`\n[server] ${signal} received. Shutting down gracefully...`);
 
   if (server) {
     await new Promise<void>((resolve) => {
@@ -42,12 +42,12 @@ process.on('SIGTERM', () => {
 });
 
 process.on('unhandledRejection', (reason: unknown) => {
-  console.error('❌ Unhandled Rejection:', reason);
+  console.error('[server] Unhandled rejection:', reason);
   void shutdown('unhandledRejection');
 });
 
 process.on('uncaughtException', (error: Error) => {
-  console.error('❌ Uncaught Exception:', error);
+  console.error('[server] Uncaught exception:', error);
   void shutdown('uncaughtException');
 });
 
