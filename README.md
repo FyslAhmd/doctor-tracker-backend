@@ -8,7 +8,7 @@ Frontend repository: [FyslAhmd/doctor-tracker-frontend](https://github.com/FyslA
 
 - **Base URL:** `TBD (update after Render deployment)`
 - **Health Check:** `GET /api/v1/health`
-- **Demo Admin:** `admin@doctortracker.com` / `ChangeMe123!`
+- **Demo Admin:** `admin@doctortracker.com` / `Admin@553632`
 
 > Note: When hosted on Render's free tier, the service sleeps after 15 minutes of inactivity. The first request after idle takes ~30–50 seconds to wake up.
 
@@ -81,7 +81,7 @@ All variables are validated at startup in `src/config/env.ts`; the process exits
 | `CLIENT_URL`          | Yes      | —                         | Allowed frontend origin(s), comma-separated for CORS        |
 | `COOKIE_SECURE`       | No       | `false`                   | Set `true` behind HTTPS in production                       |
 | `SEED_ADMIN_EMAIL`    | No       | `admin@doctortracker.com` | Admin email created by `npm run seed`                       |
-| `SEED_ADMIN_PASSWORD` | No       | `ChangeMe123!`            | Admin password created by `npm run seed`                    |
+| `SEED_ADMIN_PASSWORD` | No       | `Admin@553632`            | Admin password created by `npm run seed`                    |
 
 ## API Reference
 

@@ -17,7 +17,7 @@ const envSchema = z.object({
   CLIENT_URL: z.string().min(1, 'CLIENT_URL is required'),
   COOKIE_SECURE: booleanFromString,
   SEED_ADMIN_EMAIL: z.string().email().default('admin@doctortracker.com'),
-  SEED_ADMIN_PASSWORD: z.string().min(8).default('ChangeMe123!'),
+  SEED_ADMIN_PASSWORD: z.string().min(8).default('Admin@553632'),
 });
 
 const parsed = envSchema.safeParse(process.env);
